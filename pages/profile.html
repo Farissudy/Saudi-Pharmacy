@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saudi Pharmacy — Profile</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+    <main class="page-main container">
+      <h1 class="section-title" data-i18n="profile_title"></h1>
+
+      <div id="profile-guest" class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+        <div class="card">
+          <h2 data-i18n="login_title"></h2>
+          <form id="form-login">
+            <div class="form-group">
+              <label for="login-phone" data-i18n="phone"></label>
+              <input class="input" id="login-phone" type="tel" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="login-pass" data-i18n="password"></label>
+              <input class="input" id="login-pass" type="password" required autocomplete="current-password" />
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="btn_login"></button>
+          </form>
+        </div>
+        <div class="card">
+          <h2 data-i18n="register_title"></h2>
+          <form id="form-register">
+            <div class="form-group">
+              <label for="reg-name" data-i18n="name"></label>
+              <input class="input" id="reg-name" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone" data-i18n="phone"></label>
+              <input class="input" id="reg-phone" type="tel" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-pass" data-i18n="password"></label>
+              <input class="input" id="reg-pass" type="password" required />
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="btn_register"></button>
+          </form>
+        </div>
+      </div>
+
+      <div id="profile-app" class="hidden">
+        <div class="card-grid" style="margin-bottom: 1.5rem">
+          <div class="card">
+            <h2 style="margin-top: 0" id="pf-name"></h2>
+            <p class="text-muted mb-0" id="pf-phone"></p>
+            <p class="mt-2">
+              <span data-i18n="profile_points"></span>:
+              <strong id="pf-points"></strong>
+            </p>
+            <p>
+              <span data-i18n="profile_discount"></span>:
+              <strong id="pf-discount"></strong>
+              <span class="text-muted">(max 10%)</span>
+            </p>
+            <div class="discount-bar"><span id="pf-discount-bar" style="width: 0%"></span></div>
+            <p class="text-muted" style="font-size: 0.9rem">
+              <span data-i18n="profile_next"></span>: <span id="pf-next"></span>
+            </p>
+            <p class="text-muted" style="font-size: 0.9rem">
+              <span data-i18n="profile_interaction"></span>: <strong id="pf-interaction"></strong>
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0" data-i18n="profile_redeem"></h3>
+            <p class="text-muted" style="font-size: 0.9rem">
+              <span data-i18n="profile_discount"></span>
+              ≤ 10% —
+              <span data-i18n="why_rewards_d"></span>
+            </p>
+            <div class="flex gap-1 wrap items-center mt-2">
+              <select id="pf-redeem-pct" class="input" style="max-width: 120px"></select>
+              <button type="button" class="btn btn-primary" id="btn-redeem" data-i18n="profile_redeem"></button>
+            </div>
+          </div>
+        </div>
+
+        <h3 data-i18n="profile_vouchers"></h3>
+        <div id="pf-vouchers" class="mt-1"></div>
+
+        <h3 class="mt-2" data-i18n="profile_history"></h3>
+        <div id="pf-ledger" class="mt-1"></div>
+      </div>
+
+      <p id="profile-login-prompt" class="text-muted mt-2" data-i18n="profile_login_prompt"></p>
+    </main>
+    <div id="site-footer-mount"></div>
+    <script src="../js/config.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/seed.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/quiz-data.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/init.js"></script>
+    <script src="../js/page-profile.js"></script>
+  </body>
+</html>

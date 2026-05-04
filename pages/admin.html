@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saudi Pharmacy — Admin</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+    <main class="page-main container">
+      <h1 class="section-title" data-i18n="admin_title"></h1>
+
+      <div id="admin-gate" class="card" style="max-width: 420px">
+        <h2 data-i18n="admin_login"></h2>
+        <form id="admin-login-form">
+          <div class="form-group">
+            <label for="adm-user" data-i18n="admin_user"></label>
+            <input class="input" id="adm-user" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="adm-pass" data-i18n="admin_pass"></label>
+            <input class="input" id="adm-pass" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="btn_login"></button>
+        </form>
+        <p class="text-muted" style="font-size: 0.85rem; margin-top: 1rem">
+          Demo: username <code>admin</code> / password in <code>js/config.js</code> (<code>saudi123</code> by default).
+        </p>
+      </div>
+
+      <div id="admin-dash" class="hidden">
+        <div class="flex justify-between items-center wrap gap-1 mb-2">
+          <p class="text-muted mb-0" data-i18n="admin_offers"></p>
+          <button type="button" class="btn btn-ghost" id="admin-logout" data-i18n="admin_logout"></button>
+        </div>
+
+        <div class="card mb-2">
+          <h3 data-i18n="admin_add_offer"></h3>
+          <form id="of-form">
+            <input type="hidden" id="of-id" value="" />
+            <div class="form-group">
+              <label for="of-tar" data-i18n="admin_title_ar"></label>
+              <input class="input" id="of-tar" required />
+            </div>
+            <div class="form-group">
+              <label for="of-ten" data-i18n="admin_title_en"></label>
+              <input class="input" id="of-ten" required />
+            </div>
+            <div class="form-group">
+              <label for="of-dar" data-i18n="admin_desc_ar"></label>
+              <textarea class="input" id="of-dar" rows="2" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="of-den" data-i18n="admin_desc_en"></label>
+              <textarea class="input" id="of-den" rows="2" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="admin_save"></button>
+          </form>
+        </div>
+
+        <div class="table-wrap mb-2">
+          <table class="admin-table" id="admin-offers">
+            <thead>
+              <tr>
+                <th>Title (EN)</th>
+                <th>Active</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3 data-i18n="admin_comp"></h3>
+        <div class="card mt-1">
+          <form id="cf-form" class="flex gap-1 wrap items-end">
+            <div class="form-group" style="flex: 1; min-width: 200px">
+              <label for="cf-ten" data-i18n="admin_comp_title"></label>
+              <input class="input" id="cf-ten" required />
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 160px">
+              <label for="cf-tar" data-i18n="admin_title_ar"></label>
+              <input class="input" id="cf-tar" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-type" data-i18n="admin_comp_type"></label>
+              <select id="cf-type" class="input">
+                <option value="quiz" data-i18n="admin_type_quiz"></option>
+                <option value="wheel" data-i18n="admin_type_wheel"></option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="admin_save"></button>
+          </form>
+        </div>
+        <div class="table-wrap mt-2">
+          <table class="admin-table" id="admin-comp">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <div id="site-footer-mount"></div>
+    <script src="../js/config.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/seed.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/quiz-data.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/init.js"></script>
+    <script src="../js/page-admin.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        SPI18n.applyDom();
+        document.querySelectorAll("#cf-type option").forEach(function (o) {
+          var k = o.getAttribute("data-i18n");
+          if (k) o.textContent = SPI18n.t(k);
+        });
+        window.addEventListener("sp_langchange", function () {
+          document.querySelectorAll("#cf-type option").forEach(function (o) {
+            var k = o.getAttribute("data-i18n");
+            if (k) o.textContent = SPI18n.t(k);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

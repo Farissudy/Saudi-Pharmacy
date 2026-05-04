@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saudi Pharmacy — Games</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="site-header-mount"></div>
+    <main class="page-main container">
+      <h1 class="section-title" data-i18n="games_title"></h1>
+      <p class="text-muted" data-i18n="games_sub"></p>
+
+      <section class="section" style="padding-top: 1rem">
+        <h2 data-i18n="quiz_title"></h2>
+        <div id="quiz-root" class="quiz-box mt-2"></div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="wheel_title"></h2>
+        <div class="wheel-wrap mt-2">
+          <div class="wheel-stage">
+            <div class="wheel-pointer"></div>
+            <div id="wheel" class="wheel" style="transition: transform 4s cubic-bezier(0.15, 0.85, 0.2, 1)"></div>
+            <div class="wheel-label" aria-hidden="true">SP</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="wheel-spin" data-i18n="wheel_spin"></button>
+          <p id="wheel-inter-hint" class="text-muted" style="text-align: center; max-width: 420px; font-size: 0.9rem"></p>
+          <p id="wheel-result" class="text-muted" style="text-align: center; max-width: 420px"></p>
+          <div id="wheel-second" class="hidden" style="max-width: 480px; text-align: center"></div>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer-mount"></div>
+    <script src="../js/config.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/services.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/seed.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/quiz-data.js"></script>
+    <script src="../js/toast.js"></script>
+    <script src="../js/favorites.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/init.js"></script>
+    <script src="../js/page-games.js"></script>
+  </body>
+</html>
